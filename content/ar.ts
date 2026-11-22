@@ -8,6 +8,7 @@ export const arContent = {
     sustainability: 'الاستدامة',
     contact: 'تواصل معنا',
     requestQuote: 'طلب طلبية تصدير',
+    adminDashboard: 'لوحة التحكم',
   },
   hero: {
     badge: 'تصدير زراعي فاخر من مصر',
@@ -203,6 +204,9 @@ export const arContent = {
       spices: 'البذور والتوابل',
     },
     viewDetails: 'تفاصيل المواصفات',
+    previousImage: 'الصورة السابقة للمنتج',
+    nextImage: 'الصورة التالية للمنتج',
+    imagePosition: 'صورة المنتج',
     originLabel: 'المنشأ:',
     purityLabel: 'النقاء:',
     formsLabel: 'الأشكال المتاحة:',

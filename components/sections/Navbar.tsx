@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage } from '@/lib/context/LanguageContext';
-import { Globe, Menu, X } from 'lucide-react';
+import { Globe, Menu, ShieldCheck, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export const Navbar: React.FC = () => {
@@ -86,7 +86,16 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Action Controls & Language Switcher */}
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-3">
+          <Link
+            href="/admin"
+            aria-label={t.nav.adminDashboard}
+            title={t.nav.adminDashboard}
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/25 text-gold/80 transition-all hover:border-gold/60 hover:bg-gold/10 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-darkgreen"
+          >
+            <ShieldCheck aria-hidden="true" className="h-4 w-4" />
+          </Link>
+
           <button
             onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
             className="flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
@@ -105,7 +114,16 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Mobile Hamburger Button */}
-        <div className="flex items-center gap-3 lg:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link
+            href="/admin"
+            aria-label={t.nav.adminDashboard}
+            title={t.nav.adminDashboard}
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/25 text-gold/80 transition-colors hover:border-gold/60 hover:bg-gold/10 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-darkgreen"
+          >
+            <ShieldCheck aria-hidden="true" className="h-4 w-4" />
+          </Link>
+
           <button
             onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
             className="p-1.5 text-gold border border-gold/30 rounded-full"

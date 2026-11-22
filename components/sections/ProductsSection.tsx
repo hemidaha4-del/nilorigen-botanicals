@@ -6,13 +6,14 @@ import { productsData } from '@/lib/data/products';
 import { Product } from '@/types';
 import { ProductCard } from '../products/ProductCard';
 import { ProductModal } from '../products/ProductModal';
-import { LayoutGroup, motion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Leaf, Search, X } from 'lucide-react';
 
 export const ProductsSection: React.FC<{ overviewOnly?: boolean }> = ({ overviewOnly = false }) => {
   const { lang, t, dir } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [selectedImage, setSelectedImage] = useState<string | undefined>(undefined);
   const [search, setSearch] = useState('');
 
   const normalizedSearch = search.trim().toLocaleLowerCase(lang);
@@ -142,9 +143,19 @@ export const ProductsSection: React.FC<{ overviewOnly?: boolean }> = ({ overview
       <LayoutGroup id="product-details">
         {filteredProducts.length > 0 ? (
           <motion.div layout className="grid grid-cols-1 gap-5 pt-7 sm:grid-cols-2 xl:grid-cols-3">
-            {filteredProducts.map((product, index) => (
-              <ProductCard key={product.id} product={product} index={index} onSelect={setSelectedProduct} />
-            ))}
+            <AnimatePresence mode="popLayout" initial={false}>
+              {filteredProducts.map((product, index) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  index={index}
+                  onSelect={(nextProduct, nextImage) => {
+                    setSelectedProduct(nextProduct);
+                    setSelectedImage(nextImage);
+                  }}
+                />
+              ))}
+            </AnimatePresence>
           </motion.div>
         ) : (
           <div className="py-20 text-center">
@@ -163,7 +174,14 @@ export const ProductsSection: React.FC<{ overviewOnly?: boolean }> = ({ overview
           </div>
         )}
 
-        <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
+        <ProductModal
+          product={selectedProduct}
+          selectedImage={selectedImage}
+          onClose={() => {
+            setSelectedProduct(null);
+            setSelectedImage(undefined);
+          }}
+        />
       </LayoutGroup>
 
       <div className="mt-16 flex flex-col gap-6 border-y border-gold/25 bg-offwhite px-6 py-8 text-darkgreen sm:px-9 sm:py-10 lg:flex-row lg:items-center lg:justify-between">

@@ -8,6 +8,7 @@ export const enContent = {
     sustainability: 'Sustainability',
     contact: 'Contact Us',
     requestQuote: 'Request Quote',
+    adminDashboard: 'Admin Dashboard',
   },
   hero: {
     badge: 'Premium Botanical Exports From Egypt',
@@ -203,6 +204,9 @@ export const enContent = {
       spices: 'Seeds & Spices',
     },
     viewDetails: 'View Specifications',
+    previousImage: 'Previous product image',
+    nextImage: 'Next product image',
+    imagePosition: 'Product image',
     originLabel: 'Origin:',
     purityLabel: 'Purity:',
     formsLabel: 'Forms Available:',

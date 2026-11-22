@@ -12,6 +12,11 @@ export const productsData: Product[] = [
       en: 'Bright orange calendula petals for botanical infusions and personal-care formulations.',
     },
     image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85',
+    images: [
+      'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=85',
+    ],
     origin: { ar: 'مصر', en: 'Egypt' },
     applications: {
       ar: ['خلطات الأعشاب', 'المشروبات النباتية', 'مستحضرات العناية الشخصية'],
@@ -30,6 +35,11 @@ export const productsData: Product[] = [
       en: 'A well-known aromatic flower used in herbal infusion blends and botanical preparations.',
     },
     image: 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=85',
+    images: [
+      'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85',
+    ],
     origin: { ar: 'مصر', en: 'Egypt' },
     applications: {
       ar: ['المشروبات العشبية', 'خلطات الأعشاب', 'المستحضرات النباتية'],
@@ -48,6 +58,11 @@ export const productsData: Product[] = [
       en: 'Deep red hibiscus calyces commonly used in beverages and food blends.',
     },
     image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=85',
+    images: [
+      'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1505576391880-b3f9d713dc4f?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=85',
+    ],
     origin: { ar: 'مصر', en: 'Egypt' },
     applications: {
       ar: ['المشروبات الساخنة والباردة', 'خلطات الأعشاب', 'تطبيقات غذائية'],
@@ -66,6 +81,11 @@ export const productsData: Product[] = [
       en: 'A fragrant grass with fresh citrus notes for beverage and seasoning blends.',
     },
     image: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=85',
+    images: [
+      'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=85',
+    ],
     origin: { ar: 'مصر', en: 'Egypt' },
     applications: {
       ar: ['خلطات الشاي', 'التوابل', 'المشروبات المنكهة'],
@@ -84,6 +104,11 @@ export const productsData: Product[] = [
       en: 'Caraway seeds have a distinctive warm flavour and are used in spice and bakery applications.',
     },
     image: 'https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=900&q=85',
+    images: [
+      'https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=900&q=85',
+    ],
     origin: { ar: 'مصر', en: 'Egypt' },
     applications: {
       ar: ['التوابل والخلطات', 'المخبوزات', 'المشروبات العشبية'],
@@ -102,6 +127,11 @@ export const productsData: Product[] = [
       en: 'Aromatic sage leaves with a distinctive herbal profile for botanical and seasoning blends.',
     },
     image: 'https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=900&q=85',
+    images: [
+      'https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=85',
+    ],
     origin: { ar: 'مصر', en: 'Egypt' },
     applications: {
       ar: ['خلطات الأعشاب', 'التوابل', 'تطبيقات غذائية'],
@@ -120,6 +150,11 @@ export const productsData: Product[] = [
       en: 'Freshly aromatic spearmint leaves for beverages and food blends.',
     },
     image: 'https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?auto=format&fit=crop&w=900&q=85',
+    images: [
+      'https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85',
+    ],
     origin: { ar: 'مصر', en: 'Egypt' },
     applications: {
       ar: ['الشاي والمشروبات', 'خلطات الأعشاب', 'تطبيقات غذائية'],
@@ -138,6 +173,11 @@ export const productsData: Product[] = [
       en: 'Peppermint leaves with a crisp, cooling flavour for tea blends and food applications.',
     },
     image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=85',
+    images: [
+      'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85',
+    ],
     origin: { ar: 'مصر', en: 'Egypt' },
     applications: {
       ar: ['الشاي والمشروبات', 'خلطات الأعشاب', 'تطبيقات غذائية'],
@@ -156,6 +196,11 @@ export const productsData: Product[] = [
       en: 'Aromatic anise seeds with a gently sweet flavour for beverages and bakery applications.',
     },
     image: 'https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=900&q=85',
+    images: [
+      'https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=900&q=85',
+    ],
     origin: { ar: 'مصر', en: 'Egypt' },
     applications: {
       ar: ['المشروبات العشبية', 'المخبوزات', 'خلطات التوابل'],

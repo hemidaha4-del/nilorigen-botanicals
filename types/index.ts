@@ -16,6 +16,7 @@ export interface Product {
     en: string;
   };
   image: string;
+  images?: string[];
   origin: {
     ar: string;
     en: string;

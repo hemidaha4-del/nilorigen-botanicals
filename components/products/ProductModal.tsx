@@ -1,20 +1,44 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { Product } from '@/types';
 import { useLanguage } from '@/lib/context/LanguageContext';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { X, CheckCircle2, Globe2 } from 'lucide-react';
+import { X, CheckCircle2, Globe2, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface ProductModalProps {
   product: Product | null;
+  selectedImage?: string;
   onClose: () => void;
 }
 
-export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
-  const { lang, t } = useLanguage();
+export const ProductModal: React.FC<ProductModalProps> = ({ product, selectedImage, onClose }) => {
+  const { lang, t, dir } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
+  const gallery = useMemo(() => {
+    if (!product) return [];
+    return Array.from(new Set([product.image, ...(product.images ?? [])].filter((image): image is string => Boolean(image))));
+  }, [product]);
+  const safeGallery = useMemo(() => gallery.length > 0 ? gallery : ['/logo/icon.svg'], [gallery]);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  useEffect(() => {
+    if (!product) return;
+    const selectedIndex = safeGallery.indexOf(selectedImage ?? product.image);
+    setActiveImageIndex(selectedIndex >= 0 ? selectedIndex : 0);
+  }, [product, selectedImage, safeGallery]);
+
+  const activeImage = safeGallery[activeImageIndex] ?? safeGallery[0];
+  const showPrevious = () => setActiveImageIndex((current) => (current - 1 + safeGallery.length) % safeGallery.length);
+  const showNext = () => setActiveImageIndex((current) => (current + 1) % safeGallery.length);
+  const handleImageError = (event: React.SyntheticEvent<HTMLImageElement>) => {
+    if (event.currentTarget.dataset.fallback === 'true') return;
+    event.currentTarget.dataset.fallback = 'true';
+    event.currentTarget.src = '/logo/icon.svg';
+  };
+  const PreviousChevron = dir === 'rtl' ? ChevronRight : ChevronLeft;
+  const NextChevron = dir === 'rtl' ? ChevronLeft : ChevronRight;
 
   return (
     <AnimatePresence>
@@ -61,14 +85,64 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
 
             <div className="space-y-6 overflow-y-auto p-6 sm:p-8">
               <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-2">
-                <div className="aspect-[4/3] overflow-hidden border border-gold/20">
-                  <Image
-                    src={product.image}
-                    alt={product.name[lang]}
-                    width={800}
-                    height={640}
-                    className="h-full w-full object-cover"
-                  />
+                <div className="relative aspect-[4/3] overflow-hidden border border-gold/20 bg-charcoal">
+                  <AnimatePresence initial={false}>
+                    <motion.div
+                      key={`${product.id}-${activeImageIndex}`}
+                      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: 14 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -14 }}
+                      transition={{ duration: prefersReducedMotion ? 0.01 : 0.32 }}
+                      className="absolute inset-0"
+                    >
+                      <Image
+                        src={activeImage}
+                        alt={product.name[lang]}
+                        width={800}
+                        height={640}
+                        className="h-full w-full object-cover"
+                        onError={handleImageError}
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {safeGallery.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={showPrevious}
+                        aria-label={t.products.previousImage}
+                        className="absolute start-3 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-darkgreen/80 text-offwhite backdrop-blur-sm transition-colors hover:border-gold hover:bg-gold hover:text-darkgreen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      >
+                        <PreviousChevron aria-hidden="true" className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={showNext}
+                        aria-label={t.products.nextImage}
+                        className="absolute end-3 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-darkgreen/80 text-offwhite backdrop-blur-sm transition-colors hover:border-gold hover:bg-gold hover:text-darkgreen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      >
+                        <NextChevron aria-hidden="true" className="h-4 w-4" />
+                      </button>
+                      <div className="absolute inset-x-0 bottom-3 z-20 flex justify-center gap-1.5">
+                        {safeGallery.map((image, imageIndex) => (
+                          <button
+                            key={image}
+                            type="button"
+                            onClick={() => setActiveImageIndex(imageIndex)}
+                            aria-label={`${t.products.imagePosition} ${imageIndex + 1} / ${safeGallery.length}`}
+                            aria-current={imageIndex === activeImageIndex ? 'true' : undefined}
+                            className={`h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                              imageIndex === activeImageIndex ? 'w-5 bg-gold' : 'w-1.5 bg-offwhite/70'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="absolute end-3 top-3 z-20 rounded-full border border-gold/30 bg-darkgreen/90 px-2.5 py-1 font-english text-[10px] font-semibold text-gold backdrop-blur-sm" aria-live="polite">
+                        {activeImageIndex + 1} / {safeGallery.length}
+                      </span>
+                    </>
+                  )}
                 </div>
                 <div>
                   <span dir="ltr" className="font-english text-xs italic text-gold">{product.botanicalName}</span>
