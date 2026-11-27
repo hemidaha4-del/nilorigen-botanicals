@@ -24,6 +24,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, ind
   const [isInView, setIsInView] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [slideDirection, setSlideDirection] = useState(1);
+  const [imageFailed, setImageFailed] = useState(false);
 
   const gallery = Array.from(new Set([
     product.image,
@@ -34,7 +35,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, ind
 
   useEffect(() => {
     setActiveImageIndex(0);
+    setImageFailed(false);
   }, [product.id]);
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [activeImage]);
 
   useEffect(() => {
     const card = cardRef.current;
@@ -62,12 +68,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, ind
 
   const showPrevious = () => showImage(activeImageIndex - 1);
   const showNext = () => showImage(activeImageIndex + 1);
-
-  const handleImageError = (event: React.SyntheticEvent<HTMLImageElement>) => {
-    if (event.currentTarget.dataset.fallback === 'true') return;
-    event.currentTarget.dataset.fallback = 'true';
-    event.currentTarget.src = '/logo/icon.svg';
-  };
 
   const PreviousChevron = dir === 'rtl' ? ChevronRight : ChevronLeft;
   const NextChevron = dir === 'rtl' ? ChevronLeft : ChevronRight;
@@ -121,19 +121,41 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, ind
             className="absolute inset-0"
           >
             <Image
-              src={activeImage}
+              src={imageFailed ? '/logo/icon.svg' : activeImage}
               alt={product.name[lang]}
               width={800}
               height={600}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               loading="lazy"
-              onError={handleImageError}
+              onError={() => setImageFailed(true)}
             />
           </motion.div>
         </AnimatePresence>
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-darkgreen/70 via-transparent to-darkgreen/10" />
+
+        {product.imageAttribution && (
+          <div className="absolute bottom-3 start-3 z-20 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-x-1 rounded bg-darkgreen/90 px-2 py-1 text-[9px] leading-4 text-offwhite/85">
+            <a
+              href={product.imageAttribution.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              {product.imageAttribution.creator} · Wikimedia Commons
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href={product.imageAttribution.licenseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              {product.imageAttribution.license}
+            </a>
+          </div>
+        )}
 
         <span className="absolute start-3 top-3 rounded-sm border border-white/20 bg-darkgreen/90 px-3 py-1 text-[10px] font-semibold text-offwhite backdrop-blur-sm">
           {t.products.categories[product.category]}

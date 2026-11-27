@@ -22,21 +22,22 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, selectedIma
   }, [product]);
   const safeGallery = useMemo(() => gallery.length > 0 ? gallery : ['/logo/icon.svg'], [gallery]);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [imageFailed, setImageFailed] = useState(false);
 
   useEffect(() => {
     if (!product) return;
     const selectedIndex = safeGallery.indexOf(selectedImage ?? product.image);
     setActiveImageIndex(selectedIndex >= 0 ? selectedIndex : 0);
+    setImageFailed(false);
   }, [product, selectedImage, safeGallery]);
 
   const activeImage = safeGallery[activeImageIndex] ?? safeGallery[0];
+  useEffect(() => {
+    setImageFailed(false);
+  }, [activeImage]);
+
   const showPrevious = () => setActiveImageIndex((current) => (current - 1 + safeGallery.length) % safeGallery.length);
   const showNext = () => setActiveImageIndex((current) => (current + 1) % safeGallery.length);
-  const handleImageError = (event: React.SyntheticEvent<HTMLImageElement>) => {
-    if (event.currentTarget.dataset.fallback === 'true') return;
-    event.currentTarget.dataset.fallback = 'true';
-    event.currentTarget.src = '/logo/icon.svg';
-  };
   const PreviousChevron = dir === 'rtl' ? ChevronRight : ChevronLeft;
   const NextChevron = dir === 'rtl' ? ChevronLeft : ChevronRight;
 
@@ -96,15 +97,37 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, selectedIma
                       className="absolute inset-0"
                     >
                       <Image
-                        src={activeImage}
+                        src={imageFailed ? '/logo/icon.svg' : activeImage}
                         alt={product.name[lang]}
                         width={800}
                         height={640}
                         className="h-full w-full object-cover"
-                        onError={handleImageError}
+                        onError={() => setImageFailed(true)}
                       />
                     </motion.div>
                   </AnimatePresence>
+
+                  {product.imageAttribution && (
+                    <div className="absolute bottom-3 start-3 z-20 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-x-1 rounded bg-darkgreen/90 px-2 py-1 text-[9px] leading-4 text-offwhite/85">
+                      <a
+                        href={product.imageAttribution.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-2"
+                      >
+                        {product.imageAttribution.creator} · Wikimedia Commons
+                      </a>
+                      <span aria-hidden="true">·</span>
+                      <a
+                        href={product.imageAttribution.licenseUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-2"
+                      >
+                        {product.imageAttribution.license}
+                      </a>
+                    </div>
+                  )}
 
                   {safeGallery.length > 1 && (
                     <>

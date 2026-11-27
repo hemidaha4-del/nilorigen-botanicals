@@ -7,25 +7,25 @@ import { Footer } from '@/components/sections/Footer';
 import { FloatingWhatsApp } from '@/components/ui/FloatingWhatsApp';
 
 export const metadata: Metadata = {
-  title: 'تواصل معنا',
+  title: 'Export Partnerships & B2B Sourcing',
   description:
-    'تواصل مع فريق Nilorigen Botanicals للاستفسار عن الأعشاب الطبية والعطرية والتوابل والمكونات النباتية المصرية للتصدير.',
+    'Contact the Nilorigen Botanicals export team to align Egyptian botanical products, bulk quantities, specifications, packaging, and international shipment requirements.',
   alternates: {
     canonical: '/contact',
   },
   openGraph: {
-    title: 'تواصل مع فريق التصدير | Nilorigen Botanicals',
+    title: 'Export Partnerships | Nilorigen Botanicals',
     description:
-      'أرسل متطلباتك من المنتجات النباتية والكميات وبلد الوصول إلى فريق التصدير.',
+      'Discuss Egyptian botanical sourcing, bulk order specifications, destination requirements, and export coordination with our team.',
     url: 'https://nilorigen.com/contact',
     type: 'website',
     images: [{ url: '/og/contact.png', width: 1200, height: 630, alt: 'Contact Nilorigen Botanicals' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'تواصل مع فريق التصدير | Nilorigen Botanicals',
+    title: 'Export Partnerships | Nilorigen Botanicals',
     description:
-      'أرسل متطلباتك من المنتجات النباتية والكميات وبلد الوصول إلى فريق التصدير.',
+      'Discuss Egyptian botanical sourcing, bulk order specifications, destination requirements, and export coordination with our team.',
     images: ['/og/contact.png'],
   },
 };
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
 const contactSchema = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
-  name: 'تواصل مع Nilorigen Botanicals',
+  name: 'Nilorigen Botanicals Export Partnerships',
   description:
-    'تواصل مع فريق Nilorigen Botanicals للاستفسار عن الأعشاب الطبية والعطرية والتوابل والمكونات النباتية المصرية للتصدير.',
+    'Contact the export team to discuss Egyptian botanical products, bulk quantities, product specifications, destination requirements, and shipment coordination.',
   url: 'https://nilorigen.com/contact',
   contactPoint: {
     '@type': 'ContactPoint',

@@ -2,6 +2,13 @@ export type Language = 'ar' | 'en';
 
 export type ProductCategory = 'flowers' | 'aromatic' | 'spices';
 
+export interface ProductImageAttribution {
+  creator: string;
+  sourceUrl: string;
+  license: string;
+  licenseUrl: string;
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -17,6 +24,7 @@ export interface Product {
   };
   image: string;
   images?: string[];
+  imageAttribution?: ProductImageAttribution;
   origin: {
     ar: string;
     en: string;
